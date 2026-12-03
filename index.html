@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make a Ruckus | Ruckus: A Children's Science Museum</title>
+<meta name="description" content="25,000+ kids and families reached. A new home in Bend. A new name. Help us make a Ruckus this holiday season.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wdth,wght@0,75..100,300..800;1,75..100,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#00587C;      /* primary brand blue (nav buttons) */
+    --sky:#5BA4D1;       /* heading accent */
+    --teal:#31C9BE;
+    --green:#8BCC58;
+    --forest:#09895E;
+    --yellow:#F2C91C;
+    --red:#E0462D;
+    --ink:#2b2b2b;
+    --gray:#5C5C5C;
+    --cream:#FBF8F1;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Open Sans",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .cond{font-stretch:75%;font-family:"Open Sans",sans-serif}
+  h1,h2,h3{font-stretch:75%;line-height:1.08;letter-spacing:-.01em}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-stretch:75%;font-size:18px;padding:12px 22px;border-radius:10px;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .btn.red{background:var(--red)}
+  .btn.sm{font-size:16px;padding:9px 16px}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;color:#fff;overflow:hidden;background:var(--blue)}
+  .hero-photo{position:absolute;inset:0;background:url("https://static.wixstatic.com/media/d96e10_617386123eba4690a9aa8fd600e47bf9~mv2.jpg") center/cover no-repeat}
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,58,84,.55) 0%,rgba(0,88,124,.88) 70%,var(--blue) 100%)}
+  .hero .wrap{position:relative;padding-top:84px;padding-bottom:110px;text-align:center}
+  .eyebrow{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.08em;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:18px}
+  .hero h1{font-size:clamp(44px,11vw,92px);font-weight:800}
+  .hero h1 .r{color:var(--yellow)}
+  .hero p.lead{font-size:clamp(18px,4.4vw,22px);max-width:640px;margin:18px auto 28px;opacity:.95}
+  .wave{display:block;width:100%;height:60px;position:absolute;bottom:-1px;left:0}
+
+  /* ---------- Stats ---------- */
+  .stats{background:var(--cream);padding:10px 0 56px}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:-56px;position:relative;z-index:2}
+  .stat{background:#fff;border-radius:var(--radius);padding:22px 16px;text-align:center;box-shadow:0 8px 24px rgba(0,60,90,.10);border-top:8px solid var(--c)}
+  .stat .num{font-size:clamp(34px,9vw,52px);font-weight:800;font-stretch:75%;color:var(--c);line-height:1}
+  .stat .lbl{font-size:15px;color:var(--gray);margin-top:8px;line-height:1.35}
+  .stat.wide{grid-column:1/-1}
+  @media(min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr)}.stat.wide{grid-column:auto}}
+
+  /* ---------- Section basics ---------- */
+  section{padding:64px 0}
+  .kicker{font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.1em;font-size:14px;color:var(--forest);margin-bottom:8px}
+  h2{font-size:clamp(34px,8vw,52px);font-weight:800;color:var(--blue);margin-bottom:14px}
+  h2 em{font-style:normal;color:var(--sky)}
+  .intro{color:var(--gray);max-width:680px}
+  .center{text-align:center}.center .intro{margin:0 auto}
+
+  /* ---------- Timeline ---------- */
+  .timeline{list-style:none;margin-top:36px;position:relative}
+  .timeline::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,var(--teal) 0 14px,transparent 14px 22px)}
+  .timeline li{position:relative;padding:0 0 30px 78px}
+  .timeline li:last-child{padding-bottom:0}
+  .dot{position:absolute;left:0;top:0;width:58px;height:58px;border-radius:50%;background:var(--c);display:grid;place-items:center;box-shadow:0 0 0 6px #fff}
+  .dot svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .when{font-weight:800;font-stretch:75%;color:var(--c);text-transform:uppercase;letter-spacing:.06em;font-size:15px}
+  .timeline h3{font-size:26px;color:var(--ink);margin:2px 0 4px}
+  .timeline p{color:var(--gray);font-size:16px}
+  @media(min-width:860px){
+    .timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+    .timeline::before{left:8%;right:8%;top:27px;bottom:auto;width:auto;height:4px;background:repeating-linear-gradient(90deg,var(--teal) 0 14px,transparent 14px 22px)}
+    .timeline li{padding:78px 0 0;text-align:center}
+    .dot{left:50%;transform:translateX(-50%)}
+  }
+
+  /* ---------- Name story ---------- */
+  .name{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+  .name h2{color:#fff}.name h2 em{color:var(--yellow)}
+  .name .intro{color:rgba(255,255,255,.88)}
+  .word{font-size:clamp(64px,20vw,150px);font-weight:800;font-stretch:75%;line-height:.9;margin:6px 0 18px;letter-spacing:-.02em}
+  .word span:nth-child(1){color:var(--teal)}.word span:nth-child(2){color:var(--green)}
+  .word span:nth-child(3){color:var(--sky)}.word span:nth-child(4){color:var(--red)}
+  .word span:nth-child(5){color:var(--yellow)}.word span:nth-child(6){color:var(--green)}
+  .traits{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 34px}
+  .chip{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:99px;padding:8px 18px;font-weight:700;font-stretch:75%;font-size:19px}
+  .roots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .root{background:#fff;color:var(--ink);border-radius:var(--radius);padding:18px 10px;text-align:center}
+  .root svg{width:52px;height:52px;margin:0 auto 6px}
+  .root b{display:block;font-stretch:75%;font-size:20px;color:var(--blue)}
+  .root small{color:var(--gray);font-size:13px}
+  .name .wrap{position:relative}
+
+  /* ---------- Two ways ---------- */
+  .ways{display:grid;gap:18px;margin-top:34px}
+  @media(min-width:760px){.ways{grid-template-columns:1fr 1fr}}
+  .way{border-radius:var(--radius);overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(0,60,90,.10);display:flex;flex-direction:column}
+  .way .ph{aspect-ratio:16/10;background:var(--c) center/cover no-repeat}
+  .way .bd{padding:22px 22px 26px;border-top:8px solid var(--c)}
+  .way .tag{display:inline-block;background:var(--c);color:#fff;font-weight:800;font-stretch:75%;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:10px}
+  .way h3{font-size:30px;color:var(--blue);margin-bottom:6px}
+  .way p{color:var(--gray);font-size:16px}
+  .facts{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .facts li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+  .facts li::before{content:"";flex:0 0 10px;height:10px;margin-top:7px;border-radius:50%;background:var(--c)}
+
+  /* ---------- Counties ---------- */
+  .counties{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .county{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--c);color:var(--ink);border-radius:99px;padding:8px 18px 8px 10px;font-weight:700;font-stretch:75%;font-size:20px}
+  .county i{width:22px;height:22px;border-radius:50%;background:var(--c)}
+
+  /* ---------- Rally / raised ---------- */
+  .rally{background:var(--cream)}
+  .raised{background:#fff;border-radius:24px;padding:34px 22px;text-align:center;box-shadow:0 8px 24px rgba(0,60,90,.10);margin-top:28px;position:relative;overflow:hidden}
+  .raised .big{font-size:clamp(56px,16vw,110px);font-weight:800;font-stretch:75%;color:var(--forest);line-height:1}
+  .raised .plus{color:var(--green)}
+  .raised p{color:var(--gray);margin-top:8px}
+  .who{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .who div{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700;font-stretch:75%;font-size:17px;color:var(--blue);width:96px}
+  .who svg{width:54px;height:54px}
+
+  .buzz{display:grid;gap:12px;margin-top:22px;text-align:left}
+  .name-top{display:grid;gap:4px;align-items:center;margin-bottom:26px}
+  .name-top .buzz{margin-top:0}
+  @media(min-width:820px){.name-top{grid-template-columns:auto 1fr;gap:48px}.name-top .logo-card{margin:10px 0}}
+  .buzz a{display:flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:16px 18px;text-decoration:none;border-left:8px solid var(--c);box-shadow:0 6px 18px rgba(0,60,90,.10);transition:transform .15s}
+  .buzz a:hover{transform:translateY(-3px)}
+  .buzz .ic{flex:0 0 46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+  .buzz .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .buzz b{display:block;font-stretch:75%;font-size:22px;color:var(--blue);line-height:1.1}
+  .buzz small{color:var(--gray);font-size:14px}
+  .buzz .go{margin-left:auto;color:var(--c);font-weight:800;font-size:22px}
+
+  /* ---------- Give ---------- */
+  .give{background:var(--red);color:#fff;position:relative;overflow:hidden}
+  .give h2{color:#fff}
+  .give h2 em{color:var(--yellow)}
+  .give .intro{color:rgba(255,255,255,.92)}
+  .amounts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0 22px}
+  @media(min-width:760px){.amounts{grid-template-columns:repeat(5,1fr)}}
+  .amt{background:#fff;color:var(--blue);border-radius:16px;padding:20px 8px;text-align:center;text-decoration:none;font-weight:800;font-stretch:75%;font-size:clamp(30px,8vw,40px);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s, box-shadow .15s}
+  .amt small{display:block;font-size:14px;font-weight:700;color:var(--gray);letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+  .amt:hover{transform:translateY(-3px);box-shadow:0 8px 0 rgba(0,0,0,.18)}
+  .amt.more{background:var(--yellow);color:var(--ink);grid-column:1/-1}
+  .amt.more small{color:var(--ink)}
+  @media(min-width:760px){.amt.more{grid-column:auto}}
+  .give .btn{margin-top:26px;background:var(--blue);font-size:22px;padding:16px 30px}
+  .builds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:34px;text-align:center}
+  .builds div{background:rgba(255,255,255,.14);border-radius:14px;padding:16px 6px}
+  .builds svg{width:40px;height:40px;margin:0 auto 6px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .builds b{font-stretch:75%;font-size:20px;display:block}
+
+  /* ---------- Closing ---------- */
+  .closing{text-align:center;padding:70px 0 60px}
+  .closing h2{font-size:clamp(40px,11vw,76px)}
+  .closing .volcano{width:120px;margin:0 auto 10px}
+
+  footer{background:var(--blue);color:#fff;padding:34px 0;text-align:center;font-size:15px}
+  footer a{color:var(--yellow);font-weight:700;text-decoration:none}
+
+
+  /* logo with text fallback if the image can't load */
+  .logo{display:flex;align-items:center;text-decoration:none;line-height:1}
+  .logo img{height:46px;width:auto}
+  .logo .wm{display:none;flex-direction:column}
+  .logo.noimg img{display:none}
+  .logo.noimg .wm{display:flex}
+  .wm b{font-size:34px;font-weight:800;font-stretch:75%;letter-spacing:-.01em}
+  .wm b span:nth-child(1){color:var(--teal)}.wm b span:nth-child(2){color:var(--green)}
+  .wm b span:nth-child(3){color:var(--sky)}.wm b span:nth-child(4){color:var(--red)}
+  .wm b span:nth-child(5){color:var(--yellow)}.wm b span:nth-child(6){color:var(--green)}
+  .wm small{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--gray);margin-top:2px}
+  footer .logo{justify-content:center;margin-bottom:12px}
+  footer .logo img{height:48px;margin:0;filter:brightness(0) invert(1)}
+  footer .wm b span{color:#fff!important}
+  footer .wm small{color:rgba(255,255,255,.8)}
+
+  .logo-card{display:inline-block;background:#fff;border-radius:22px;padding:18px 24px;margin:10px 0 22px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(-2deg)}
+  .logo-card img{width:min(260px,64vw);height:auto}
+
+  /* confetti dots decoration */
+  .confetti{position:absolute;inset:0;pointer-events:none;opacity:.25}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-photo" role="img" aria-label="Kids doing hands-on science at a Ruckus Mobile Museum event"></div>
+  <div class="wrap">
+    <h1>It's going to take all of us to make a <span class="r">Ruckus!</span></h1>
+    <p class="lead">A new home in Bend. A new name. The same hands-on, joyful STEAM learning for every curious kid in Central Oregon.</p>
+    <a class="btn red" href="#give">Give today &rarr;</a>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30 C240,70 480,0 720,28 C960,56 1200,8 1440,32 L1440,60 L0,60 Z" fill="#FBF8F1"/></svg>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat wide rv" style="--c:var(--teal)"><div class="num"><span class="count" data-to="25000">25,000</span>+</div><div class="lbl">kids &amp; families engaged since 2024</div></div>
+      <div class="stat rv" style="--c:var(--green)"><div class="num count" data-to="3">3</div><div class="lbl">counties served: Crook, Deschutes &amp; Jefferson</div></div>
+      <div class="stat rv" style="--c:var(--red)"><div class="num">$<span class="count" data-to="525">525</span>K+</div><div class="lbl">raised by our community so far</div></div>
+      <div class="stat rv" style="--c:var(--sky)"><div class="num">~<span class="count" data-to="8000">8,000</span></div><div class="lbl">sq ft home in Bend's Central District</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY -->
+<section>
+  <div class="wrap">
+    <div class="kicker">Our journey</div>
+    <h2>From a mobile museum to a <em>home base</em></h2>
+    <p class="intro">We don't plan to stop here. Here's how far your support has carried us, and where we're headed next.</p>
+    <ol class="timeline">
+      <li class="rv" style="--c:var(--teal)">
+        <span class="dot"><svg viewBox="0 0 24 24"><path d="M3 16V7h11v9"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span>
+        <div class="when">2024</div>
+        <h3>Mobile Museum launches</h3>
+        <p>Hands-on STEAM programs roll out across the region.</p>
+      </li>
+      <li class="rv" style="--c:var(--green)">
+        <span class="dot"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c.6-.3 1.3-.5 2-.5 2.2 0 4 1.8 4 4"/></svg></span>
+        <div class="when">Since launch</div>
+        <h3>25,000+ connections</h3>
+        <p>Kids and families in Crook, Deschutes &amp; Jefferson counties.</p>
+      </li>
+      <li class="rv" style="--c:var(--red)">
+        <span class="dot"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+        <div class="when">Fall 2026</div>
+        <h3>A physical space in Bend</h3>
+        <p>Nearly 8,000 sq ft in the heart of the Central District.</p>
+      </li>
+      <li class="rv" style="--c:var(--yellow)">
+        <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div class="when">The new year</div>
+        <h3>Doors open as Ruckus</h3>
+        <p>A new home <em>and</em> a new name.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- NAME -->
+<section class="name">
+  <svg class="confetti" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="40" cy="60" r="6" fill="#F2C91C"/><circle cx="360" cy="40" r="8" fill="#31C9BE"/><circle cx="330" cy="300" r="5" fill="#8BCC58"/><circle cx="70" cy="340" r="7" fill="#E0462D"/><rect x="300" y="160" width="10" height="10" fill="#F2C91C" transform="rotate(20 305 165)"/><rect x="20" y="200" width="9" height="9" fill="#8BCC58" transform="rotate(-15 24 204)"/>
+  </svg>
+  <div class="wrap">
+    <div class="kicker" style="color:var(--yellow)">Meet our new name</div>
+    <div class="name-top">
+      <div><div class="logo-card"><img src="data:image/webp;base64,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" alt="Ruckus: A children's science museum"></div></div>
+    <div class="buzz">
+      <a href="https://www.instagram.com/reels/DeeiiNcjxJy/" target="_blank" rel="noopener" style="--c:var(--red)">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></span>
+        <span><b>Watch the big reveal!</b><small>Our announcement reel on Instagram. Follow us to stay in the loop!</small></span><span class="go">&rarr;</span>
+      </a>
+      <a href="https://www.centraloregondaily.com/news/local/the-children-s-museum-of-central-oregon-plans-to-move-to-permanent-brick-and-mortar/article_37e07458-514e-4245-b0a8-663cd67ab0a1.html" target="_blank" rel="noopener" style="--c:var(--teal)">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg></span>
+        <span><b>Extra, extra! Read all about it</b><small>We made the news on Central Oregon Daily</small></span><span class="go">&rarr;</span>
+      </a>
+      <a href="https://www.ruckusmuseum.org/" target="_blank" rel="noopener" style="--c:var(--green)">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span>
+        <span><b>Explore our new digs</b><small>Poke around ruckusmuseum.org</small></span><span class="go">&rarr;</span>
+      </a>
+    </div>
+    </div>
+    <p class="intro">After a thoughtful process with our board and community, we chose a name that celebrates the learning of childhood, in all its glory:</p>
+    <div class="traits">
+      <span class="chip">Joyful</span><span class="chip">Curious</span><span class="chip">Sometimes messy</span>
+    </div>
+    <p class="intro" style="margin-bottom:16px">Rooted in Central Oregon and inspired by:</p>
+    <div class="roots">
+      <div class="root rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10 8 34h8L6 50h28L24 34h8z" fill="#09895E"/><path d="M44 16 34 36h7l-9 14h24l-9-14h7z" fill="#8BCC58"/><rect x="18" y="50" width="4" height="8" fill="#7a5a3a"/><rect x="42" y="50" width="4" height="8" fill="#7a5a3a"/></svg>
+        <b>Forests</b><small>Ponderosa &amp; pine</small>
+      </div>
+      <div class="root rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54 22 26l8 10 10-18 20 36z" fill="#E0462D"/><path d="M36 25l4-7 4 7-4 2z" fill="#F2C91C"/><circle cx="50" cy="14" r="6" fill="#F2C91C"/></svg>
+        <b>Buttes</b><small>Volcanic peaks</small>
+      </div>
+      <div class="root rv">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 22c8-6 14 6 22 0s14 6 22 0 10-2 12 0" stroke="#31C9BE" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 36c8-6 14 6 22 0s14 6 22 0 10-2 12 0" stroke="#5BA4D1" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M4 50c8-6 14 6 22 0s14 6 22 0 10-2 12 0" stroke="#00587C" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <b>Rivers</b><small>Always on the move</small>
+      </div>
+    </div>
+    <p class="intro" style="margin-top:26px;font-weight:700;color:#fff">Built for every curious kid (and their grown-ups).</p>
+  </div>
+</section>
+
+<!-- TWO WAYS -->
+<section>
+  <div class="wrap">
+    <div class="kicker">What's next</div>
+    <h2>Two ways to <em>reach every kid</em></h2>
+    <p class="intro">A year-round hub in Bend, plus a museum on wheels that keeps showing up in rural communities.</p>
+    <div class="ways">
+      <article class="way rv" style="--c:var(--blue)">
+        <div class="ph" style="background-image:url('https://static.wixstatic.com/media/d96e10_0579f8431f1446ec89210082d62b2512~mv2.jpg')" role="img" aria-label="Children exploring a hands-on exhibit"></div>
+        <div class="bd">
+          <span class="tag">New in Bend</span>
+          <h3>The Regional Hub</h3>
+          <p>A place where families, schools, and visitors can explore, build, and play together, all year long.</p>
+          <ul class="facts">
+            <li>Nearly 8,000 square feet</li>
+            <li>In the heart of Bend's Central District</li>
+            <li>Open to all of Central Oregon</li>
+          </ul>
+        </div>
+      </article>
+      <article class="way rv" style="--c:var(--forest)">
+        <div class="ph" style="background-image:url('https://static.wixstatic.com/media/d96e10_b53388fe2ba446e9ab3a0a16da7462d5~mv2.jpg')" role="img" aria-label="Families at a Mobile Museum pop-up"></div>
+        <div class="bd">
+          <span class="tag">Still rolling</span>
+          <h3>The Mobile Museum</h3>
+          <p>Bringing Ruckus to rural communities across the region, just like it has since 2024.</p>
+          <ul class="facts">
+            <li>Hands-on STEAM programs on the go</li>
+            <li>Serving Crook, Deschutes &amp; Jefferson counties</li>
+            <li>Where 25,000+ connections began</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="counties">
+      <span class="county" style="--c:var(--teal)"><i></i>Crook County</span>
+      <span class="county" style="--c:var(--green)"><i></i>Deschutes County</span>
+      <span class="county" style="--c:var(--yellow)"><i></i>Jefferson County</span>
+    </div>
+  </div>
+</section>
+
+<!-- RALLY -->
+<section class="rally">
+  <div class="wrap center">
+    <div class="kicker">The buzz is building</div>
+    <h2>Central Oregon is <em>rallying</em></h2>
+    <p class="intro">Neighbors, families, and local businesses are already behind this campaign.</p>
+    <div class="raised rv">
+      <div class="big">$<span class="count" data-to="525000">525,000</span><span class="plus">+</span></div>
+      <p>raised already, and counting</p>
+      <div class="who">
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#31C9BE"/><path d="M16 32l16-13 16 13v15H16z" fill="#fff"/><rect x="28" y="36" width="8" height="11" fill="#31C9BE"/></svg>Neighbors</div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#8BCC58"/><circle cx="25" cy="25" r="6" fill="#fff"/><circle cx="41" cy="27" r="5" fill="#fff"/><path d="M14 46c0-6 5-11 11-11s11 5 11 11zM33 46c0-5 4-9 8-9s8 4 8 9z" fill="#fff"/></svg>Families</div>
+        <div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#F2C91C"/><path d="M16 26h32l-3-8H19z" fill="#fff"/><rect x="18" y="26" width="28" height="20" fill="#fff"/><rect x="28" y="34" width="8" height="12" fill="#F2C91C"/></svg>Local businesses</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIVE -->
+<section class="give" id="give">
+  <svg class="confetti" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="30" cy="40" r="7" fill="#F2C91C"/><circle cx="370" cy="70" r="6" fill="#fff"/><circle cx="350" cy="340" r="8" fill="#F2C91C"/><circle cx="50" cy="320" r="5" fill="#fff"/><rect x="200" y="20" width="10" height="10" fill="#fff" transform="rotate(30 205 25)"/>
+  </svg>
+  <div class="wrap center" style="position:relative">
+    <div class="kicker" style="color:var(--yellow)">This holiday season</div>
+    <h2>Help us <em>dream bigger</em></h2>
+    <p class="intro">Supporters like you made our first 25,000 connections with families possible. Help us keep science playful, hands-on, and within reach for kids throughout the region.</p>
+    <a class="btn" href="https://www.ruckusmuseum.org/support-us">Donate to Ruckus &rarr;</a>
+    <p class="intro" style="margin-top:34px">Your gift helps build the next generation of&hellip;</p>
+    <div class="builds">
+      <div class="rv"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Thinkers</b></div>
+      <div class="rv"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>Makers</b></div>
+      <div class="rv"><svg viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H3v-4a2 2 0 1 1 0-4V3h4a2 2 0 1 1 3 0z"/><path d="M14 14v7h-4M3 14v7h4"/></svg><b>Problem solvers</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <img class="volcano" src="https://static.wixstatic.com/media/17d766_a710b690fb51426a9a93c6f2894de513~mv2.png" alt="" onerror="this.remove()">
+    <h2>Make a <em>Ruckus.</em></h2>
+    <p class="intro" style="margin:6px auto 26px">Thank you for being part of every mess, mistake, and &ldquo;aha!&rdquo;</p>
+    <a class="btn red" href="https://www.ruckusmuseum.org/support-us">Give today</a>
+  </div>
+</section>
+
+<footer>
+  <a class="logo" href="https://www.ruckusmuseum.org/" aria-label="Ruckus home"><img src="data:image/webp;base64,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" alt="Ruckus" onerror="this.parentNode.classList.add('noimg')"><span class="wm" aria-hidden="true"><b><span>R</span><span>u</span><span>c</span><span>k</span><span>u</span><span>s</span></b><small>children&rsquo;s science museum</small></span></a>
+  <p>Ruckus: A Children's Science Museum &middot; Bend, Oregon</p>
+  <p style="margin-top:6px"><a href="https://www.ruckusmuseum.org/">ruckusmuseum.org</a></p>
+</footer>
+
+<script>
+  // Reveal on scroll + count-up numbers
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fmt = function(n){return n.toLocaleString('en-US');};
+    function countUp(el){
+      var to = +el.dataset.to, dur = 1300, t0 = null;
+      if(reduce){el.textContent = fmt(to);return;}
+      function step(t){ if(!t0) t0=t; var p=Math.min((t-t0)/dur,1); var e=1-Math.pow(1-p,3);
+        el.textContent = fmt(Math.round(to*e)); if(p<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    }
+    if(!('IntersectionObserver' in window)){
+      document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')}); return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.count').forEach(countUp);
+        if(en.target.classList.contains('count')) countUp(en.target);
+        io.unobserve(en.target);
+      });
+    },{threshold:.2});
+    document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  })();
+</script>
+</body>
+</html>
