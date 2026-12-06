@@ -255,6 +255,10 @@
   .bubbles{display:flex;flex-direction:column;gap:10px;margin:20px 0 22px}
   .bub{position:relative;align-self:flex-start;background:var(--c);color:#fff;font-weight:800;font-style:italic;font-stretch:75%;font-size:21px;line-height:1.15;padding:10px 18px;border-radius:20px 20px 20px 6px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
   .bub.r{align-self:flex-end;border-radius:20px 20px 6px 20px}
+  .bubbles .bub:nth-child(1){transform:rotate(-4deg);margin-left:4px}
+  .bubbles .bub:nth-child(2){transform:rotate(3deg);margin-right:2px}
+  .bubbles .bub:nth-child(3){transform:rotate(-2deg) translateX(14px)}
+  .bubbles{gap:14px}
   .why2 .pull{margin-top:16px;padding:14px 16px;background:var(--cream);border-left:6px solid var(--yellow);border-radius:0 14px 14px 0;font-weight:600;color:var(--blue)}
   .why2 .hand{text-align:right;margin:14px 0 0}
   .why2 .hand img{display:inline-block;width:min(250px,70%);height:auto}
