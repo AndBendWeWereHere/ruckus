@@ -244,6 +244,23 @@
   .name{padding-top:34px;padding-bottom:34px}
   .name .name-top{margin-bottom:0}
 
+  /* ---------- My why (redesign) ---------- */
+  .why2{background:#fff;border:3px solid #EEF2F4;border-radius:26px;padding:26px 22px 24px;position:relative;overflow:hidden}
+  .why2::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--teal) 0 25%,var(--green) 25% 50%,var(--yellow) 50% 75%,var(--red) 75%)}
+  .why-tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;font-stretch:75%;text-transform:uppercase;letter-spacing:.08em;font-size:13px;padding:5px 12px;border-radius:99px;margin:6px 0 12px}
+  .why2 h2{font-size:clamp(30px,8vw,34px);margin-bottom:14px}
+  .why2 p{font-size:16.5px;color:var(--ink)}
+  .why2 p+p{margin-top:12px}
+  .why2 .lead2{font-size:18px;line-height:1.5;color:var(--blue);font-weight:600}
+  .bubbles{display:flex;flex-direction:column;gap:10px;margin:20px 0 22px}
+  .bub{position:relative;align-self:flex-start;background:var(--c);color:#fff;font-weight:800;font-style:italic;font-stretch:75%;font-size:21px;line-height:1.15;padding:10px 18px;border-radius:20px 20px 20px 6px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+  .bub.r{align-self:flex-end;border-radius:20px 20px 6px 20px}
+  .why2 .pull{margin-top:16px;padding:14px 16px;background:var(--cream);border-left:6px solid var(--yellow);border-radius:0 14px 14px 0;font-weight:600;color:var(--blue)}
+  .signoff{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:2px dashed #E3E8EB}
+  .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--blue);color:var(--yellow);display:grid;place-items:center;font-weight:800;font-stretch:75%;font-size:22px}
+  .signoff b{display:block;font-stretch:75%;font-size:24px;color:var(--blue);line-height:1.1}
+  .signoff small{color:var(--gray);font-size:14px}
+
   /* confetti dots decoration */
   .confetti{position:absolute;inset:0;pointer-events:none;opacity:.25}
 
@@ -269,14 +286,19 @@
 <!-- MY WHY -->
 <section class="why">
   <div class="wrap">
-    <h2 class="center">My why for helping to make a <em>Ruckus</em></h2>
-    <div class="why-card rv">
-      <p class="note">Hey y&rsquo;all, thanks for considering a gift to help bring a children&rsquo;s museum to Bend! Wanted to share my personal why for getting involved and joining the board to try and make this a reality in our community:</p>
-      <div class="qs"><span>Why is the sky blue?</span> <span>What&rsquo;s under the ocean?</span> <span>Can I try that myself?</span></div>
+    <div class="why2 rv">
+      <span class="why-tag">A note from Steve</span>
+      <h2>My why for helping to make a <em>Ruckus</em></h2>
+      <p class="lead2">Hey y&rsquo;all, thanks for considering a gift to help bring a children&rsquo;s museum to Bend! Wanted to share my personal why for getting involved and joining the board to try and make this a reality in our community:</p>
+      <div class="bubbles" aria-label="Why is the sky blue? What's under the ocean? Can I try that myself?">
+        <span class="bub" style="--c:var(--teal)">Why is the sky blue?</span>
+        <span class="bub r" style="--c:var(--forest)">What&rsquo;s under the ocean?</span>
+        <span class="bub" style="--c:var(--red)">Can I try that myself?</span>
+      </div>
       <p>Watching our 3 year old figure out the world has made me think a lot about what kind of place I want Bend to be as she grows up.</p>
       <p>My professional life in engineering has always involved a group of people coming together to tackle a tough problem and then collaborating to make it a reality. Ruckus feels like a chance to do that here at home for both our kiddo and the broader Central Oregon community.</p>
-      <p>Plus, my own early exposure to STEAM defined the entire trajectory of my life and I believe every child deserves that kind of opportunity!</p>
-      <p class="sig">&mdash; Steve Geist</p>
+      <p class="pull">Plus, my own early exposure to STEAM defined the entire trajectory of my life and I believe every child deserves that kind of opportunity!</p>
+      <div class="signoff"><span class="av">SG</span><span><b>Steve Geist</b><small>Ruckus board member</small></span></div>
     </div>
   </div>
 </section>
