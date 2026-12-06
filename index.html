@@ -269,6 +269,16 @@
   .signoff b{display:block;font-stretch:75%;font-size:24px;color:var(--blue);line-height:1.1}
   .signoff small{color:var(--gray);font-size:14px}
 
+  /* builds: colorful icons on white tiles, playfully angled */
+  .give .builds{gap:12px}
+  .give .builds div{background:#fff;border-radius:16px;padding:14px 6px 12px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+  .give .builds div:nth-child(1){transform:rotate(-3deg)}
+  .give .builds div:nth-child(2){transform:rotate(2deg)}
+  .give .builds div:nth-child(3){transform:rotate(-2deg)}
+  .give .builds .circ{display:block}
+  .give .builds .circ svg{width:56px;height:56px;margin:0 auto 6px;stroke:none;fill:initial}
+  .give .builds b{font-size:19px;line-height:1.1;color:var(--blue)}
+
   /* confetti dots decoration */
   .confetti{position:absolute;inset:0;pointer-events:none;opacity:.25}
 
@@ -400,9 +410,9 @@
     <a class="btn" href="https://www.ruckusmuseum.org/support-us">Donate to Ruckus &rarr;</a>
     <p class="intro" style="margin-top:34px">Your gift helps build the next generation of&hellip;</p>
     <div class="builds">
-      <div class="rv"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><b>Thinkers</b></div>
-      <div class="rv"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>Makers</b></div>
-      <div class="rv"><svg viewBox="0 0 24 24"><path d="M10 3h4v3a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H3v-4a2 2 0 1 1 0-4V3h4a2 2 0 1 1 3 0z"/><path d="M14 14v7h-4M3 14v7h4"/></svg><b>Problem solvers</b></div>
+      <div class="rv"><span class="circ"><svg viewBox="0 0 64 64"><g stroke="#F2C91C" stroke-width="4" stroke-linecap="round"><path d="M32 4v6M10 12l4 4M54 12l-4 4M4 30h6M60 30h-6"/></g><path d="M32 14a16 16 0 0 0-9 29c2 2 3 4 3 6h12c0-2 1-4 3-6a16 16 0 0 0-9-29z" fill="#F2C91C"/><rect x="25" y="51" width="14" height="5" rx="2" fill="#5BA4D1"/><rect x="27" y="57" width="10" height="4" rx="2" fill="#00587C"/><path d="M27 34l4 4 6-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Thinkers</b></div>
+      <div class="rv"><span class="circ"><svg viewBox="0 0 64 64"><rect x="6" y="40" width="22" height="18" rx="3" fill="#E0462D"/><rect x="30" y="40" width="22" height="18" rx="3" fill="#30C9BC"/><rect x="18" y="20" width="22" height="18" rx="3" fill="#5DBD3D"/><circle cx="13" cy="40" r="3" fill="#E0462D"/><circle cx="21" cy="40" r="3" fill="#E0462D"/><circle cx="37" cy="40" r="3" fill="#30C9BC"/><circle cx="45" cy="40" r="3" fill="#30C9BC"/><circle cx="25" cy="20" r="3" fill="#5DBD3D"/><circle cx="33" cy="20" r="3" fill="#5DBD3D"/><path d="M48 8l8 8-14 14-8-8z" fill="#F2C91C"/><path d="M34 22l-4 6 6-4" fill="#00587C"/></svg></span><b>Makers</b></div>
+      <div class="rv"><span class="circ"><svg viewBox="0 0 64 64"><path d="M6 14h12a6 6 0 1 1 12 0h2v12a6 6 0 1 0 0 12v12H6z" fill="#30C9BC"/><path d="M32 26a6 6 0 1 1 0 12v12h12a6 6 0 1 0 12 0h2V14H46a6 6 0 1 1-12 0h-2z" fill="#F2C91C"/></svg></span><b>Problem solvers</b></div>
     </div>
   </div>
 </section>
